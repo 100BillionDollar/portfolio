@@ -8,6 +8,7 @@ cloudinary.config({
 	api_secret: env.CLOUDINARY_API_SECRET,
 	secure: true,
 });
+console.log("Cloudinary configured with cloud name:", cloudinary.uploader.upload.name);
 
 // multer config
 const storage: multer.StorageEngine = multer.memoryStorage();

@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router";
 import App from "./App";
 import RefContextProvider from "./context/RefContextProvider";
 import "./index.css";
+import "./styles/animations.css";
 
 export const queryClient = new QueryClient({
 	defaultOptions: {

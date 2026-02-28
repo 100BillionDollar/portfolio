@@ -39,7 +39,7 @@ const AddProjectsForm: React.FC<Props> = ({
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
 	) => {
 		const { value, name } = e.target;
-		if (name === "description" && value.length > 120) {
+		if (name === "description" && value.length > 200) {
 			return;
 		}
 		dispatch(setProjectFormData({ ...formData, [name]: value }));
@@ -137,24 +137,24 @@ const AddProjectsForm: React.FC<Props> = ({
 						<p className="text-muted-foreground text-right text-xs">
 							<span
 								className={cn(
-									formData.description.length >= 120
+									formData.description.length >= 200
 										? "text-red-500"
 										: "text-muted-foreground",
 								)}
 							>
 								{formData.description.length}
 							</span>
-							<span>/120</span>
+							<span>/200</span>
 						</p>
 					</div>
 					<Textarea
 						name="description"
 						id="description"
-						value={formData?.description.slice(0, 120)}
+						value={formData?.description.slice(0, 200)}
 						onChange={handleChange}
 						className="border-muted-foreground/50 no-scrollbar h-25 resize-none py-2.5 selection:bg-blue-500"
 						placeholder="Enter project description"
-						autoComplete="off"
+						// autoComplete="off"
 					/>
 				</div>
 				<div className="mt-4 space-y-4">

@@ -19,7 +19,7 @@ const Hero = () => {
 						<span>, I'M</span>
 					</div>
 					<BlurFade className="text-6xl font-semibold tracking-normal lg:text-8xl">
-						Avijit Dey
+						Hritik Kumar
 					</BlurFade>
 					<HyperText
 						animateOnHover={true}
@@ -30,7 +30,7 @@ const Hero = () => {
 						Full Stack Developer
 					</HyperText>
 					<div className="flex items-center justify-center gap-2 tracking-widest">
-						React | Next.js
+						React | Next.js | Nodejs | TypeScript
 					</div>
 				</div>
 				<div className="3xl:hidden absolute bottom-0 flex flex-col items-center gap-2">
@@ -40,7 +40,7 @@ const Hero = () => {
 					</div>
 				</div>
 
-				{windowWidth > 425 && process.env.NODE_ENV === "production" && (
+				{/* {windowWidth > 425 && process.env.NODE_ENV === "production" && ( */}
 					<InteractiveGridPattern
 						className={cn(
 							"z-111 mask-[radial-gradient(400px_circle_at_center,white,transparent)]",
@@ -48,7 +48,7 @@ const Hero = () => {
 							"inset-x-0 inset-y-[-30%] h-[200%] skew-y-12 max-lg:-top-1/2",
 						)}
 					/>
-				)}
+				{/* )} */}
 				{windowWidth <= 425 && (
 					<GridPattern
 						squares={[

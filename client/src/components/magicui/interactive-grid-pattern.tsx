@@ -61,11 +61,11 @@ export function InteractiveGridPattern({
 					y={y}
 					width={width}
 					height={height}
-					className={cn(
-						"stroke-gray-400/20 transition-all duration-100 ease-in-out [&:not(:hover)]:duration-1000",
-						hoveredSquare === index ? "fill-gray-300/30" : "fill-transparent",
-						squaresClassName,
-					)}
+						className={cn(
+							"stroke-gray-400/50 transition-all duration-100 ease-in-out [&:not(:hover)]:duration-1000",
+							hoveredSquare === index ? "fill-gray-300/30" : "fill-gray-300/6",
+							squaresClassName,
+						)}
 					onMouseEnter={() => {
 						if (hoveredSquare !== index) setHoveredSquare(index);
 					}}

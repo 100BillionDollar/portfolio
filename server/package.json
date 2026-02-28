@@ -1,7 +1,6 @@
 {
 	"name": "portfolio-server",
 	"version": "1.0.0",
-	"description": "",
 	"main": "app.js",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
@@ -17,7 +16,7 @@
 		"cloudinary": "^2.8.0",
 		"compression": "^1.8.1",
 		"cookie-parser": "^1.4.7",
-		"cors": "^2.8.5",
+		"cors": "^2.8.6",
 		"dotenv": "^17.2.3",
 		"envalid": "^8.1.0",
 		"express": "^5.1.0",
@@ -42,5 +41,6 @@
 		"@types/nodemailer": "^7.0.3",
 		"tsx": "^4.20.6",
 		"typescript": "^5.9.3"
-	}
+	},
+	"description": ""
 }

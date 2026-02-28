@@ -1,0 +1,191 @@
+/* Enhanced Interactive UI Animations */
+
+/* Smooth transitions */
+* {
+	transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Button hover effects */
+button:hover {
+	transform: translateY(-2px);
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+/* Link hover effects */
+a {
+	position: relative;
+}
+
+/* Gradient border animation */
+.gradient-border {
+	position: relative;
+	background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+	border: 1px solid transparent;
+	background-clip: padding-box;
+	border-image: linear-gradient(90deg, #3b82f6, transparent) 1;
+}
+
+.gradient-border:hover {
+	border-image: linear-gradient(90deg, #0ea5e9, #3b82f6) 1;
+}
+
+/* Glassmorphism effect enhancement */
+.glass {
+	backdrop-filter: blur(10px) saturate(180%);
+	-webkit-backdrop-filter: blur(10px) saturate(180%);
+	background-color: rgba(17, 25, 40, 0.75);
+	border: 1px solid rgba(255, 255, 255, 0.125);
+}
+
+.glass:hover {
+	background-color: rgba(59, 130, 246, 0.1);
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Floating animation */
+@keyframes float {
+	0%, 100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
+.float {
+	animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+	0%, 100% {
+		opacity: 1;
+		text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+	}
+	50% {
+		opacity: 0.8;
+		text-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+	}
+}
+
+.pulse-glow {
+	animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+	0% {
+		background-position: -1000px 0;
+	}
+	100% {
+		background-position: 1000px 0;
+	}
+}
+
+.shimmer {
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0),
+		rgba(255, 255, 255, 0.2),
+		rgba(255, 255, 255, 0)
+	);
+	background-size: 1000px 100%;
+	animation: shimmer 2s infinite;
+}
+
+/* Enhanced focus states */
+input:focus,
+textarea:focus,
+button:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+	border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* Smooth scroll behavior */
+html {
+	scroll-behavior: smooth;
+}
+
+/* Selection enhancement */
+::selection {
+	background-color: rgba(59, 130, 246, 0.3);
+	color: inherit;
+}
+
+/* Hover lift effect for cards */
+.hover-lift {
+	transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-lift:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+}
+
+/* Text reveal animation */
+@keyframes text-reveal {
+	0% {
+		opacity: 0;
+		clip-path: inset(0 100% 0 0);
+	}
+	100% {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+.text-reveal {
+	animation: text-reveal 0.8s ease-out;
+}
+
+/* Scale on hover */
+.hover-scale {
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-scale:hover {
+	transform: scale(1.05);
+}
+
+/* Border animation */
+.border-animate {
+	position: relative;
+	overflow: hidden;
+}
+
+.border-animate::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+	transition: left 0.5s;
+}
+
+.border-animate:hover::before {
+	left: 100%;
+}
+
+/* Smooth color transitions */
+.color-transition {
+	transition: color 0.4s ease, background-color 0.4s ease;
+}
+
+/* Enhanced accessibility */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

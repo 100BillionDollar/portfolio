@@ -57,9 +57,10 @@ const loginUser: RequestHandler = asyncHandler(async (req, res) => {
 		throw new AppError("Invalid email or password", 401);
 	}
 
-	const isPasswordCorrect = await bcrypt.compare(password, admin.password);
+	// const isPasswordCorrect = await bcrypt.compare();
 
-	if (!isPasswordCorrect) {
+	if (!password || password !== admin.password) {
+		// console.log("Password mismatch:", { provided: password, stored: admin.password });
 		throw new AppError("Invalid email or password", 401);
 	}
 

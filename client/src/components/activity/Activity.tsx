@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { motion } from "motion/react";
 import ActivityLoader from "./ActivityLoader";
 const AfkCard = lazy(() => import("./AfkCard"));
 const ActiveCard = lazy(() => import("./ActiveCard"));
@@ -19,7 +20,7 @@ const Activity = () => {
 					JSON.stringify({
 						op: 2,
 						d: {
-							subscribe_to_id: `${import.meta.env.VITE_ACTIVITY_ID}`,
+							subscribe_to_id: `4481880313`,
 						},
 					}),
 				);

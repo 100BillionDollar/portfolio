@@ -2,6 +2,8 @@ import RefContext, { IRefContext } from "@/context/RefContext";
 import api from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import React, { lazy, Suspense, useContext } from "react";
+import { motion } from "motion/react";
+import { staggerContainer, fadeInUp } from "@/lib/animations";
 import ProjectSkeleton from "./ProjectSkeleton";
 
 const ProjectCard = lazy(() => import("./ProjectCard"));
@@ -29,7 +31,13 @@ const Projects: React.FC = () => {
 			className="scroll-mt-[30px] px-4 pt-5 pb-10 text-white"
 		>
 			<div className="mx-auto max-w-6xl">
-				<div className="mx-auto mb-10 flex flex-col items-center justify-center text-center md:w-[70%]">
+				<motion.div
+					className="mx-auto mb-10 flex flex-col items-center justify-center text-center md:w-[70%]"
+					initial={{ opacity: 0, y: 20 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.6 }}
+					viewport={{ once: true, margin: "-100px" }}
+				>
 					<h2 className="mb-5 text-center text-2xl font-semibold lg:text-3xl">
 						My Projects
 					</h2>
@@ -38,9 +46,15 @@ const Projects: React.FC = () => {
 						from problem-solving to creative design. I am always eager to take
 						on new challenges and expand my horizons.
 					</p>
-				</div>
+				</motion.div>
 
-				<div className="flex flex-wrap items-center justify-center gap-8">
+				<motion.div
+					className="flex flex-wrap items-center justify-center gap-8"
+					variants={staggerContainer}
+					initial="hidden"
+					whileInView="animate"
+					viewport={{ once: true, margin: "-100px" }}
+				>
 					<Suspense fallback={<ProjectSkeleton />}>
 						{isLoading && <ProjectSkeleton />}
 
@@ -48,11 +62,11 @@ const Projects: React.FC = () => {
 
 						{!isLoading &&
 							!isError &&
-							projects.map((project) => (
-								<ProjectCard project={project} key={project._id} />
+							projects.map((project, index) => (
+								<ProjectCard project={project} key={project._id} index={index} />
 							))}
 					</Suspense>
-				</div>
+				</motion.div>
 			</div>
 		</section>
 	);

@@ -47,7 +47,7 @@ const Home = () => {
 					<Tools />
 					<Projects />
 					<Contributions />
-					<Activity />
+					{/* <Activity /> */}
 					<Contact />
 					<Footer />
 					{windowWidth >= 768 &&
